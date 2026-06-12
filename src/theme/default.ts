@@ -85,6 +85,29 @@ export const editorTheme = EditorView.theme({
     opacity: '0.6',
   },
 
+  // ========== List Marker Styles ==========
+  '.cm-line.cm-bullet-line, .cm-line.cm-ordered-line': {
+    paddingLeft: 'calc(16px + (var(--list-depth, 0) + 1) * 1.5rem)',
+  },
+  '.cm-line.cm-bullet-line::before': {
+    content: '"\\2022"',
+    position: 'absolute',
+    left: 'calc(16px + var(--list-depth, 0) * 1.5rem)',
+    width: '1rem',
+    textAlign: 'center',
+    color: 'hsl(var(--md-bullet, var(--muted-foreground, 220 9% 46%)))',
+    pointerEvents: 'none',
+  },
+  '.cm-line.cm-ordered-line::before': {
+    content: 'attr(data-list-number) "."',
+    position: 'absolute',
+    left: 'calc(16px + var(--list-depth, 0) * 1.5rem - 0.25rem)',
+    width: '1.25rem',
+    textAlign: 'right',
+    color: 'hsl(var(--md-bullet, var(--muted-foreground, 220 9% 46%)))',
+    pointerEvents: 'none',
+  },
+
   // ========== Heading Styles ==========
   '.cm-header-1': {
     fontSize: '2em',
